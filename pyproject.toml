@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fdtool"
+version = "0.1.0"
+description = "Анализ функциональных зависимостей, нормальных форм и декомпозиции схем реляционных БД"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5"]
+experiments = ["matplotlib", "pandas", "numpy"]  # этап 4
+
+[project.scripts]
+fdtool = "fdtool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["fdtool*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
