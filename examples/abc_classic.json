@@ -1,0 +1,1 @@
+{"name": "R", "attributes": ["A", "B", "C"], "fds": ["AB -> C", "C -> B"]}

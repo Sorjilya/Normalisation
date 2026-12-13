@@ -1,0 +1,2 @@
+{"name": "Teaching", "attributes": ["student","course","teacher"],
+ "fds": ["student course -> teacher", "teacher -> course"]}

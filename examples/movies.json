@@ -1,0 +1,2 @@
+{"name": "Movies", "attributes": ["title","year","studio","president","presAddr"],
+ "fds": ["title year -> studio", "studio -> president", "president -> presAddr"]}
