@@ -1,5 +1,5 @@
 """fdtool — анализ функциональных зависимостей, нормальных форм и декомпозиции схем БД."""
-from .bcnf import STRATEGIES, bcnf_decompose, bcnf_plus_preserve
+from .bcnf import STRATEGIES, bcnf_decompose, bcnf_decompose_fast, bcnf_plus_preserve
 from .bernstein import DecompResult, synthesize_3nf
 from .closure import closure, equivalent, implies, is_superkey
 from .cover import minimal_cover

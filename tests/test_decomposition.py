@@ -3,7 +3,7 @@ from itertools import combinations
 
 import pytest
 
-from fdtool import (STRATEGIES, FD, Schema, bcnf_decompose, bcnf_plus_preserve,
+from fdtool import (STRATEGIES, FD, Schema, bcnf_decompose, bcnf_decompose_fast, bcnf_plus_preserve,
                     chase_lossless, fd_preserved, heath_binary, is_lossless, lost_fds,
                     minimal_cover, preserves_dependencies, preserves_naive,
                     synthesize_3nf, highest_normal_form, project_fds)
@@ -154,3 +154,37 @@ def test_bernstein_always_matches_exhaustive_3nf():
         from fdtool.generate import random_schema
         s = random_schema(rng.randint(3, 4), rng.randint(1, 4), seed=seed)
         assert synthesize_3nf(s).schemas
+
+
+# ---------- масштабируемый вариант НФБК ----------
+def test_bcnf_fast_matches_exact_on_textbook():
+    assert sorted(map(sorted, bcnf_decompose_fast(ABC).schemas)) == sorted(map(sorted, bcnf_decompose(ABC).schemas))
+    s = S(["title", "year", "studio", "president", "presAddr"],
+          "title year -> studio", "studio -> president", "president -> presAddr")
+    assert sorted(map(sorted, bcnf_decompose_fast(s).schemas)) == sorted(map(sorted, bcnf_decompose(s).schemas))
+
+
+@pytest.mark.parametrize("strategy", STRATEGIES)
+def test_bcnf_fast_properties(rnd, strategy):
+    res = bcnf_decompose_fast(rnd, strategy, seed=3)
+    assert frozenset().union(*res.schemas) == rnd.attributes
+    assert is_lossless(rnd.attributes, rnd.fds, res.schemas)
+
+
+def test_bcnf_fast_already_bcnf():
+    s = S("ABC", "A -> BC")
+    assert bcnf_decompose_fast(s).schemas == [frozenset("ABC")]
+
+
+def test_exhaustive_filter_equivalence(rnd):
+    # предфильтр по НФБК не меняет ответ «существует / не существует»
+    if len(rnd.attributes) > 5:
+        return
+    from fdtool.exhaustive import antichain_covers
+    from fdtool.lossless import is_lossless as lossless
+    from fdtool.preserve import preserves_dependencies as pres
+    slow = any(
+        lossless(rnd.attributes, rnd.fds, f) and pres(rnd.fds, f)
+        and all(is_bcnf_subschema(r, rnd.fds) for r in f)
+        for f in antichain_covers(rnd.attributes))
+    assert (decomposition_exists(rnd, bcnf=True) is not None) == slow

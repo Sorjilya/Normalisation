@@ -1,0 +1,5 @@
+db,root,depth,nodes,distinct_tables,attrs,fds,cover_fds,universal_keys,universal_nf,expected_schemas,keys_time_s,bern_schemas,bern_exact,bern_missing,bern_extra,bern_lossless,bern_preserved,bern_time_s,bcnf_schemas,bcnf_exact,bcnf_missing,bcnf_extra,bcnf_lossless,bcnf_preserved,bcnf_verified_ok,bcnf_verify_skipped,bcnf_time_s
+northwind,order_details,4,8,8,70,8,68,1,1НФ,8,0.0002848060000815167,8,1,0,0,1,1,0.001975810999965688,8,1,0,0,1,1,8,0,0.0026044010000987328
+chinook,invoice_line,5,9,9,52,9,51,1,2НФ,9,0.0002473940000982111,9,1,0,0,1,1,0.0012438569999631,9,1,0,0,1,1,9,0,0.0016426109998519678
+sakila,rental,5,31,10,155,35,158,2,1НФ,31,0.002524287000142067,29,0,4,2,1,1,0.00938058299993827,29,0,4,2,1,1,29,0,0.01592585899993537
+tpch,lineitem,4,10,8,58,10,56,1,1НФ,10,0.0004287490000933758,10,1,0,0,1,1,0.002292118000013943,10,1,0,0,1,1,10,0,0.0037708080001266353

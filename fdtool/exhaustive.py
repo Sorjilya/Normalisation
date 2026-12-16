@@ -10,11 +10,14 @@ from .model import Schema
 from .preserve import preserves_dependencies
 
 
-def antichain_covers(universe: frozenset) -> Iterator[list]:
+def antichain_covers(universe: frozenset, allowed=None) -> Iterator[list]:
     """Все семейства попарно несравнимых подмножеств, покрывающих universe
-    (декомпозиции без вложенных схем). Для |U| ≤ 5 перебор приемлем."""
+    (декомпозиции без вложенных схем). `allowed` — необязательный предикат,
+    отбирающий допустимые подсхемы заранее. Для |U| ≤ 5 перебор приемлем."""
     atoms = sorted(universe)
     subsets = [frozenset(c) for k in range(1, len(atoms) + 1) for c in combinations(atoms, k)]
+    if allowed is not None:
+        subsets = [s for s in subsets if allowed(s)]
 
     def rec(i: int, chosen: list):
         if i == len(subsets):
@@ -36,14 +39,19 @@ def decomposition_exists(schema: Schema, *, bcnf: bool, lossless: bool = True,
                          preserving: bool = True, nontrivial_only: bool = False):
     """Есть ли декомпозиция с заданными свойствами? Возвращает её или None.
     nontrivial_only=True исключает тривиальную декомпозицию {U}."""
-    for fam in antichain_covers(schema.attributes):
+    cache: dict = {}
+
+    def bcnf_ok(r):
+        if r not in cache:
+            cache[r] = is_bcnf_subschema(r, schema.fds)
+        return cache[r]
+
+    for fam in antichain_covers(schema.attributes, bcnf_ok if bcnf else None):
         if nontrivial_only and len(fam) == 1:
             continue
         if lossless and not is_lossless(schema.attributes, schema.fds, fam):
             continue
         if preserving and not preserves_dependencies(schema.fds, fam):
-            continue
-        if bcnf and not all(is_bcnf_subschema(r, schema.fds) for r in fam):
             continue
         return fam
     return None

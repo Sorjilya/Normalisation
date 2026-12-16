@@ -11,7 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "pytest-cov>=5"]
-experiments = ["matplotlib", "pandas", "numpy"]  # этап 4
+experiments = ["matplotlib>=3.7", "scipy>=1.10"]  # этап 4
 
 [project.scripts]
 fdtool = "fdtool.cli:main"

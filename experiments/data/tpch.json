@@ -1,0 +1,217 @@
+{
+ "customer": {
+  "columns": [
+   "c_custkey",
+   "c_name",
+   "c_address",
+   "c_nationkey",
+   "c_phone",
+   "c_acctbal",
+   "c_mktsegment",
+   "c_comment"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "c_nationkey"
+    ],
+    "ref_cols": [
+     "n_nationkey"
+    ],
+    "ref_table": "nation"
+   }
+  ],
+  "pk": [
+   "c_custkey"
+  ],
+  "unique": []
+ },
+ "lineitem": {
+  "columns": [
+   "l_orderkey",
+   "l_partkey",
+   "l_suppkey",
+   "l_linenumber",
+   "l_quantity",
+   "l_extendedprice",
+   "l_discount",
+   "l_tax",
+   "l_returnflag",
+   "l_linestatus",
+   "l_shipdate",
+   "l_commitdate",
+   "l_receiptdate",
+   "l_shipinstruct",
+   "l_shipmode",
+   "l_comment"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "l_orderkey"
+    ],
+    "ref_cols": [
+     "o_orderkey"
+    ],
+    "ref_table": "orders"
+   },
+   {
+    "cols": [
+     "l_partkey",
+     "l_suppkey"
+    ],
+    "ref_cols": [
+     "ps_partkey",
+     "ps_suppkey"
+    ],
+    "ref_table": "partsupp"
+   }
+  ],
+  "pk": [
+   "l_orderkey",
+   "l_linenumber"
+  ],
+  "unique": []
+ },
+ "nation": {
+  "columns": [
+   "n_nationkey",
+   "n_name",
+   "n_regionkey",
+   "n_comment"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "n_regionkey"
+    ],
+    "ref_cols": [
+     "r_regionkey"
+    ],
+    "ref_table": "region"
+   }
+  ],
+  "pk": [
+   "n_nationkey"
+  ],
+  "unique": []
+ },
+ "orders": {
+  "columns": [
+   "o_orderkey",
+   "o_custkey",
+   "o_orderstatus",
+   "o_totalprice",
+   "o_orderdate",
+   "o_orderpriority",
+   "o_clerk",
+   "o_shippriority",
+   "o_comment"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "o_custkey"
+    ],
+    "ref_cols": [
+     "c_custkey"
+    ],
+    "ref_table": "customer"
+   }
+  ],
+  "pk": [
+   "o_orderkey"
+  ],
+  "unique": []
+ },
+ "part": {
+  "columns": [
+   "p_partkey",
+   "p_name",
+   "p_mfgr",
+   "p_brand",
+   "p_type",
+   "p_size",
+   "p_container",
+   "p_retailprice",
+   "p_comment"
+  ],
+  "fks": [],
+  "pk": [
+   "p_partkey"
+  ],
+  "unique": []
+ },
+ "partsupp": {
+  "columns": [
+   "ps_partkey",
+   "ps_suppkey",
+   "ps_availqty",
+   "ps_supplycost",
+   "ps_comment"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "ps_suppkey"
+    ],
+    "ref_cols": [
+     "s_suppkey"
+    ],
+    "ref_table": "supplier"
+   },
+   {
+    "cols": [
+     "ps_partkey"
+    ],
+    "ref_cols": [
+     "p_partkey"
+    ],
+    "ref_table": "part"
+   }
+  ],
+  "pk": [
+   "ps_partkey",
+   "ps_suppkey"
+  ],
+  "unique": []
+ },
+ "region": {
+  "columns": [
+   "r_regionkey",
+   "r_name",
+   "r_comment"
+  ],
+  "fks": [],
+  "pk": [
+   "r_regionkey"
+  ],
+  "unique": []
+ },
+ "supplier": {
+  "columns": [
+   "s_suppkey",
+   "s_name",
+   "s_address",
+   "s_nationkey",
+   "s_phone",
+   "s_acctbal",
+   "s_comment"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "s_nationkey"
+    ],
+    "ref_cols": [
+     "n_nationkey"
+    ],
+    "ref_table": "nation"
+   }
+  ],
+  "pk": [
+   "s_suppkey"
+  ],
+  "unique": []
+ }
+}

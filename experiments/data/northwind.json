@@ -1,0 +1,347 @@
+{
+ "categories": {
+  "columns": [
+   "category_id",
+   "category_name",
+   "description",
+   "picture"
+  ],
+  "fks": [],
+  "pk": [
+   "category_id"
+  ],
+  "unique": []
+ },
+ "customer_customer_demo": {
+  "columns": [
+   "customer_id",
+   "customer_type_id"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "customer_type_id"
+    ],
+    "ref_cols": [
+     "customer_type_id"
+    ],
+    "ref_table": "customer_demographics"
+   },
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customers"
+   }
+  ],
+  "pk": [
+   "customer_id",
+   "customer_type_id"
+  ],
+  "unique": []
+ },
+ "customer_demographics": {
+  "columns": [
+   "customer_type_id",
+   "customer_desc"
+  ],
+  "fks": [],
+  "pk": [
+   "customer_type_id"
+  ],
+  "unique": []
+ },
+ "customers": {
+  "columns": [
+   "customer_id",
+   "company_name",
+   "contact_name",
+   "contact_title",
+   "address",
+   "city",
+   "region",
+   "postal_code",
+   "country",
+   "phone",
+   "fax"
+  ],
+  "fks": [],
+  "pk": [
+   "customer_id"
+  ],
+  "unique": []
+ },
+ "employee_territories": {
+  "columns": [
+   "employee_id",
+   "territory_id"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "territory_id"
+    ],
+    "ref_cols": [
+     "territory_id"
+    ],
+    "ref_table": "territories"
+   },
+   {
+    "cols": [
+     "employee_id"
+    ],
+    "ref_cols": [
+     "employee_id"
+    ],
+    "ref_table": "employees"
+   }
+  ],
+  "pk": [
+   "employee_id",
+   "territory_id"
+  ],
+  "unique": []
+ },
+ "employees": {
+  "columns": [
+   "employee_id",
+   "last_name",
+   "first_name",
+   "title",
+   "title_of_courtesy",
+   "birth_date",
+   "hire_date",
+   "address",
+   "city",
+   "region",
+   "postal_code",
+   "country",
+   "home_phone",
+   "extension",
+   "photo",
+   "notes",
+   "reports_to",
+   "photo_path"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "reports_to"
+    ],
+    "ref_cols": [
+     "employee_id"
+    ],
+    "ref_table": "employees"
+   }
+  ],
+  "pk": [
+   "employee_id"
+  ],
+  "unique": []
+ },
+ "order_details": {
+  "columns": [
+   "order_id",
+   "product_id",
+   "unit_price",
+   "quantity",
+   "discount"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "product_id"
+    ],
+    "ref_cols": [
+     "product_id"
+    ],
+    "ref_table": "products"
+   },
+   {
+    "cols": [
+     "order_id"
+    ],
+    "ref_cols": [
+     "order_id"
+    ],
+    "ref_table": "orders"
+   }
+  ],
+  "pk": [
+   "order_id",
+   "product_id"
+  ],
+  "unique": []
+ },
+ "orders": {
+  "columns": [
+   "order_id",
+   "customer_id",
+   "employee_id",
+   "order_date",
+   "required_date",
+   "shipped_date",
+   "ship_via",
+   "freight",
+   "ship_name",
+   "ship_address",
+   "ship_city",
+   "ship_region",
+   "ship_postal_code",
+   "ship_country"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customers"
+   },
+   {
+    "cols": [
+     "employee_id"
+    ],
+    "ref_cols": [
+     "employee_id"
+    ],
+    "ref_table": "employees"
+   },
+   {
+    "cols": [
+     "ship_via"
+    ],
+    "ref_cols": [
+     "shipper_id"
+    ],
+    "ref_table": "shippers"
+   }
+  ],
+  "pk": [
+   "order_id"
+  ],
+  "unique": []
+ },
+ "products": {
+  "columns": [
+   "product_id",
+   "product_name",
+   "supplier_id",
+   "category_id",
+   "quantity_per_unit",
+   "unit_price",
+   "units_in_stock",
+   "units_on_order",
+   "reorder_level",
+   "discontinued"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "category_id"
+    ],
+    "ref_cols": [
+     "category_id"
+    ],
+    "ref_table": "categories"
+   },
+   {
+    "cols": [
+     "supplier_id"
+    ],
+    "ref_cols": [
+     "supplier_id"
+    ],
+    "ref_table": "suppliers"
+   }
+  ],
+  "pk": [
+   "product_id"
+  ],
+  "unique": []
+ },
+ "region": {
+  "columns": [
+   "region_id",
+   "region_description"
+  ],
+  "fks": [],
+  "pk": [
+   "region_id"
+  ],
+  "unique": []
+ },
+ "shippers": {
+  "columns": [
+   "shipper_id",
+   "company_name",
+   "phone"
+  ],
+  "fks": [],
+  "pk": [
+   "shipper_id"
+  ],
+  "unique": []
+ },
+ "suppliers": {
+  "columns": [
+   "supplier_id",
+   "company_name",
+   "contact_name",
+   "contact_title",
+   "address",
+   "city",
+   "region",
+   "postal_code",
+   "country",
+   "phone",
+   "fax",
+   "homepage"
+  ],
+  "fks": [],
+  "pk": [
+   "supplier_id"
+  ],
+  "unique": []
+ },
+ "territories": {
+  "columns": [
+   "territory_id",
+   "territory_description",
+   "region_id"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "region_id"
+    ],
+    "ref_cols": [
+     "region_id"
+    ],
+    "ref_table": "region"
+   }
+  ],
+  "pk": [
+   "territory_id"
+  ],
+  "unique": []
+ },
+ "us_states": {
+  "columns": [
+   "state_id",
+   "state_name",
+   "state_abbr",
+   "state_region"
+  ],
+  "fks": [],
+  "pk": [
+   "state_id"
+  ],
+  "unique": []
+ }
+}

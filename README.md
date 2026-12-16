@@ -10,7 +10,7 @@ Software part of the research project
 | 1 | Project scaffold, technical specification, architecture, data model | ✅ done |
 | 2 | Closure, minimal cover, candidate keys, 2NF/3NF/BCNF checks, FD projection | ✅ done |
 | 3 | Lossless-join and dependency-preservation tests, Bernstein 3NF, BCNF decomposition, CLI | ✅ done |
-| 4 | Experiments: losses on random schemas, complexity, real-world schemas | ⏳ |
+| 4 | Experiments: losses on random schemas, exhaustive ground truth, complexity, real-world schemas | ✅ done |
 | 5 | PostgreSQL case study | ⏳ |
 | 6 | Interface and write-up | ⏳ |
 
@@ -18,12 +18,28 @@ Software part of the research project
 Реализованы этапы 1–3 плана: окружение и ТЗ, ядро теории ФЗ, алгоритмы декомпозиции.
 Эксперименты (этап 4), PostgreSQL (этап 5) и интерфейс (этап 6) — следующие.
 
+## Эксперименты (этап 4)
+
+Подробный отчёт с таблицами и выводами — [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md);
+сырые данные и графики — `experiments/results/`.
+
+```bash
+pip install -e ".[dev,experiments]"
+python -m experiments.run_all --quick     # проверка за несколько секунд
+python -m experiments.run_all             # полный прогон (~3 мин)
+python -m experiments.fetch_schemas       # заново скачать DDL Chinook/Sakila/Northwind/TPC-H
+```
+
+Главное: на случайных схемах вне НФБК декомпозиция теряет ФЗ в 79,8 % случаев; у 33–40 % малых схем
+(n = 3…5) декомпозиции «НФБК + без потерь + с сохранением ФЗ» не существует вообще; на реальных
+учебных схемах (48 таблиц) перекрывающихся ключей нет, и нормализация воспроизводит исходный дизайн.
+
 ## Установка и запуск
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"          # зависимостей времени выполнения нет (только stdlib)
-pytest --cov=fdtool              # 1840 тестов, покрытие 99 %
+pytest --cov=fdtool              # 2457 тестов, покрытие 98,6 %
 
 python -m fdtool analyze examples/abc_classic.json -v
 python -m fdtool closure examples/abc_classic.json C

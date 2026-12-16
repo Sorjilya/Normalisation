@@ -1,0 +1,649 @@
+{
+ "actor": {
+  "columns": [
+   "actor_id",
+   "first_name",
+   "last_name",
+   "last_update"
+  ],
+  "fks": [],
+  "pk": [
+   "actor_id"
+  ],
+  "unique": []
+ },
+ "address": {
+  "columns": [
+   "address_id",
+   "address",
+   "address2",
+   "district",
+   "city_id",
+   "postal_code",
+   "phone",
+   "last_update"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "city_id"
+    ],
+    "ref_cols": [
+     "city_id"
+    ],
+    "ref_table": "city"
+   }
+  ],
+  "pk": [
+   "address_id"
+  ],
+  "unique": []
+ },
+ "category": {
+  "columns": [
+   "category_id",
+   "name",
+   "last_update"
+  ],
+  "fks": [],
+  "pk": [
+   "category_id"
+  ],
+  "unique": []
+ },
+ "city": {
+  "columns": [
+   "city_id",
+   "city",
+   "country_id",
+   "last_update"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "country_id"
+    ],
+    "ref_cols": [
+     "country_id"
+    ],
+    "ref_table": "country"
+   }
+  ],
+  "pk": [
+   "city_id"
+  ],
+  "unique": []
+ },
+ "country": {
+  "columns": [
+   "country_id",
+   "country",
+   "last_update"
+  ],
+  "fks": [],
+  "pk": [
+   "country_id"
+  ],
+  "unique": []
+ },
+ "customer": {
+  "columns": [
+   "customer_id",
+   "store_id",
+   "first_name",
+   "last_name",
+   "email",
+   "address_id",
+   "activebool",
+   "create_date",
+   "last_update",
+   "active"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "address_id"
+    ],
+    "ref_cols": [
+     "address_id"
+    ],
+    "ref_table": "address"
+   },
+   {
+    "cols": [
+     "store_id"
+    ],
+    "ref_cols": [
+     "store_id"
+    ],
+    "ref_table": "store"
+   }
+  ],
+  "pk": [
+   "customer_id"
+  ],
+  "unique": []
+ },
+ "film": {
+  "columns": [
+   "film_id",
+   "title",
+   "description",
+   "release_year",
+   "language_id",
+   "original_language_id",
+   "rental_duration",
+   "rental_rate",
+   "length",
+   "replacement_cost",
+   "rating",
+   "last_update",
+   "special_features",
+   "fulltext"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "language_id"
+    ],
+    "ref_cols": [
+     "language_id"
+    ],
+    "ref_table": "language"
+   },
+   {
+    "cols": [
+     "original_language_id"
+    ],
+    "ref_cols": [
+     "language_id"
+    ],
+    "ref_table": "language"
+   }
+  ],
+  "pk": [
+   "film_id"
+  ],
+  "unique": []
+ },
+ "film_actor": {
+  "columns": [
+   "actor_id",
+   "film_id",
+   "last_update"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "actor_id"
+    ],
+    "ref_cols": [
+     "actor_id"
+    ],
+    "ref_table": "actor"
+   },
+   {
+    "cols": [
+     "film_id"
+    ],
+    "ref_cols": [
+     "film_id"
+    ],
+    "ref_table": "film"
+   }
+  ],
+  "pk": [
+   "actor_id",
+   "film_id"
+  ],
+  "unique": []
+ },
+ "film_category": {
+  "columns": [
+   "film_id",
+   "category_id",
+   "last_update"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "category_id"
+    ],
+    "ref_cols": [
+     "category_id"
+    ],
+    "ref_table": "category"
+   },
+   {
+    "cols": [
+     "film_id"
+    ],
+    "ref_cols": [
+     "film_id"
+    ],
+    "ref_table": "film"
+   }
+  ],
+  "pk": [
+   "film_id",
+   "category_id"
+  ],
+  "unique": []
+ },
+ "inventory": {
+  "columns": [
+   "inventory_id",
+   "film_id",
+   "store_id",
+   "last_update"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "film_id"
+    ],
+    "ref_cols": [
+     "film_id"
+    ],
+    "ref_table": "film"
+   },
+   {
+    "cols": [
+     "store_id"
+    ],
+    "ref_cols": [
+     "store_id"
+    ],
+    "ref_table": "store"
+   }
+  ],
+  "pk": [
+   "inventory_id"
+  ],
+  "unique": []
+ },
+ "language": {
+  "columns": [
+   "language_id",
+   "name",
+   "last_update"
+  ],
+  "fks": [],
+  "pk": [
+   "language_id"
+  ],
+  "unique": []
+ },
+ "payment": {
+  "columns": [
+   "payment_id",
+   "customer_id",
+   "staff_id",
+   "rental_id",
+   "amount",
+   "payment_date"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   },
+   {
+    "cols": [
+     "rental_id"
+    ],
+    "ref_cols": [
+     "rental_id"
+    ],
+    "ref_table": "rental"
+   },
+   {
+    "cols": [
+     "staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [
+   "payment_id"
+  ],
+  "unique": []
+ },
+ "payment_p2007_01": {
+  "columns": [],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   },
+   {
+    "cols": [
+     "rental_id"
+    ],
+    "ref_cols": [
+     "rental_id"
+    ],
+    "ref_table": "rental"
+   },
+   {
+    "cols": [
+     "staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [],
+  "unique": []
+ },
+ "payment_p2007_02": {
+  "columns": [],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   },
+   {
+    "cols": [
+     "rental_id"
+    ],
+    "ref_cols": [
+     "rental_id"
+    ],
+    "ref_table": "rental"
+   },
+   {
+    "cols": [
+     "staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [],
+  "unique": []
+ },
+ "payment_p2007_03": {
+  "columns": [],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   },
+   {
+    "cols": [
+     "rental_id"
+    ],
+    "ref_cols": [
+     "rental_id"
+    ],
+    "ref_table": "rental"
+   },
+   {
+    "cols": [
+     "staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [],
+  "unique": []
+ },
+ "payment_p2007_04": {
+  "columns": [],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   },
+   {
+    "cols": [
+     "rental_id"
+    ],
+    "ref_cols": [
+     "rental_id"
+    ],
+    "ref_table": "rental"
+   },
+   {
+    "cols": [
+     "staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [],
+  "unique": []
+ },
+ "payment_p2007_05": {
+  "columns": [],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   },
+   {
+    "cols": [
+     "rental_id"
+    ],
+    "ref_cols": [
+     "rental_id"
+    ],
+    "ref_table": "rental"
+   },
+   {
+    "cols": [
+     "staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [],
+  "unique": []
+ },
+ "payment_p2007_06": {
+  "columns": [],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   },
+   {
+    "cols": [
+     "rental_id"
+    ],
+    "ref_cols": [
+     "rental_id"
+    ],
+    "ref_table": "rental"
+   },
+   {
+    "cols": [
+     "staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [],
+  "unique": []
+ },
+ "rental": {
+  "columns": [
+   "rental_id",
+   "rental_date",
+   "inventory_id",
+   "customer_id",
+   "return_date",
+   "staff_id",
+   "last_update"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   },
+   {
+    "cols": [
+     "inventory_id"
+    ],
+    "ref_cols": [
+     "inventory_id"
+    ],
+    "ref_table": "inventory"
+   },
+   {
+    "cols": [
+     "staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [
+   "rental_id"
+  ],
+  "unique": [
+   [
+    "rental_date",
+    "inventory_id",
+    "customer_id"
+   ]
+  ]
+ },
+ "staff": {
+  "columns": [
+   "staff_id",
+   "first_name",
+   "last_name",
+   "address_id",
+   "email",
+   "store_id",
+   "active",
+   "username",
+   "password",
+   "last_update",
+   "picture"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "address_id"
+    ],
+    "ref_cols": [
+     "address_id"
+    ],
+    "ref_table": "address"
+   },
+   {
+    "cols": [
+     "store_id"
+    ],
+    "ref_cols": [
+     "store_id"
+    ],
+    "ref_table": "store"
+   }
+  ],
+  "pk": [
+   "staff_id"
+  ],
+  "unique": []
+ },
+ "store": {
+  "columns": [
+   "store_id",
+   "manager_staff_id",
+   "address_id",
+   "last_update"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "address_id"
+    ],
+    "ref_cols": [
+     "address_id"
+    ],
+    "ref_table": "address"
+   },
+   {
+    "cols": [
+     "manager_staff_id"
+    ],
+    "ref_cols": [
+     "staff_id"
+    ],
+    "ref_table": "staff"
+   }
+  ],
+  "pk": [
+   "store_id"
+  ],
+  "unique": [
+   [
+    "manager_staff_id"
+   ]
+  ]
+ }
+}

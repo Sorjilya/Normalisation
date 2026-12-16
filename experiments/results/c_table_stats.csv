@@ -1,0 +1,5 @@
+db,tables,keyed_tables,no_key_tables,composite_pk,multi_key_tables,overlapping_key_tables
+northwind,14,14,0,3,0,0
+chinook,11,11,0,1,0,0
+sakila,21,15,6,2,2,0
+tpch,8,8,0,2,0,0

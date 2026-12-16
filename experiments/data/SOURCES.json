@@ -1,0 +1,44 @@
+{
+ "chinook": {
+  "urls": [
+   "https://raw.githubusercontent.com/lerocha/chinook-database/master/ChinookDatabase/DataSources/Chinook_PostgreSql.sql"
+  ],
+  "retrieved": "2026-12-14",
+  "sha256": [
+   "e3fde5c1a5b51a2a91429a702c9ca6e69ba56e6c7f5e112724d70c3d03db695e"
+  ],
+  "tables": 11
+ },
+ "sakila": {
+  "urls": [
+   "https://raw.githubusercontent.com/jOOQ/sakila/main/postgres-sakila-db/postgres-sakila-schema.sql"
+  ],
+  "retrieved": "2026-12-14",
+  "sha256": [
+   "eaa8cfc2fd358e70617d31ed3638196982944749929f02e90b980457855bfa48"
+  ],
+  "tables": 21
+ },
+ "northwind": {
+  "urls": [
+   "https://raw.githubusercontent.com/pthom/northwind_psql/master/northwind.sql"
+  ],
+  "retrieved": "2026-12-14",
+  "sha256": [
+   "0ee30c01ba282f7194f38bf7f99cd6be0470b7ee5f67d0f7ca41fb058d735e0c"
+  ],
+  "tables": 14
+ },
+ "tpch": {
+  "urls": [
+   "https://raw.githubusercontent.com/electrum/tpch-dbgen/master/dss.ddl",
+   "https://raw.githubusercontent.com/electrum/tpch-dbgen/master/dss.ri"
+  ],
+  "retrieved": "2026-12-14",
+  "sha256": [
+   "632f9ff0d01b41b3ebc94a263558811d083bc6b873c4490db1f0a47179b2781d",
+   "86ab46bad881a98b7591dede639190fe416ab9f5d13c8de19ffc65b4b1975cbc"
+  ],
+  "tables": 8
+ }
+}

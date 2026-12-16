@@ -1,0 +1,272 @@
+{
+ "album": {
+  "columns": [
+   "album_id",
+   "title",
+   "artist_id"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "artist_id"
+    ],
+    "ref_cols": [
+     "artist_id"
+    ],
+    "ref_table": "artist"
+   }
+  ],
+  "pk": [
+   "album_id"
+  ],
+  "unique": []
+ },
+ "artist": {
+  "columns": [
+   "artist_id",
+   "name"
+  ],
+  "fks": [],
+  "pk": [
+   "artist_id"
+  ],
+  "unique": []
+ },
+ "customer": {
+  "columns": [
+   "customer_id",
+   "first_name",
+   "last_name",
+   "company",
+   "address",
+   "city",
+   "state",
+   "country",
+   "postal_code",
+   "phone",
+   "fax",
+   "email",
+   "support_rep_id"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "support_rep_id"
+    ],
+    "ref_cols": [
+     "employee_id"
+    ],
+    "ref_table": "employee"
+   }
+  ],
+  "pk": [
+   "customer_id"
+  ],
+  "unique": []
+ },
+ "employee": {
+  "columns": [
+   "employee_id",
+   "last_name",
+   "first_name",
+   "title",
+   "reports_to",
+   "birth_date",
+   "hire_date",
+   "address",
+   "city",
+   "state",
+   "country",
+   "postal_code",
+   "phone",
+   "fax",
+   "email"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "reports_to"
+    ],
+    "ref_cols": [
+     "employee_id"
+    ],
+    "ref_table": "employee"
+   }
+  ],
+  "pk": [
+   "employee_id"
+  ],
+  "unique": []
+ },
+ "genre": {
+  "columns": [
+   "genre_id",
+   "name"
+  ],
+  "fks": [],
+  "pk": [
+   "genre_id"
+  ],
+  "unique": []
+ },
+ "invoice": {
+  "columns": [
+   "invoice_id",
+   "customer_id",
+   "invoice_date",
+   "billing_address",
+   "billing_city",
+   "billing_state",
+   "billing_country",
+   "billing_postal_code",
+   "total"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "customer_id"
+    ],
+    "ref_cols": [
+     "customer_id"
+    ],
+    "ref_table": "customer"
+   }
+  ],
+  "pk": [
+   "invoice_id"
+  ],
+  "unique": []
+ },
+ "invoice_line": {
+  "columns": [
+   "invoice_line_id",
+   "invoice_id",
+   "track_id",
+   "unit_price",
+   "quantity"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "invoice_id"
+    ],
+    "ref_cols": [
+     "invoice_id"
+    ],
+    "ref_table": "invoice"
+   },
+   {
+    "cols": [
+     "track_id"
+    ],
+    "ref_cols": [
+     "track_id"
+    ],
+    "ref_table": "track"
+   }
+  ],
+  "pk": [
+   "invoice_line_id"
+  ],
+  "unique": []
+ },
+ "media_type": {
+  "columns": [
+   "media_type_id",
+   "name"
+  ],
+  "fks": [],
+  "pk": [
+   "media_type_id"
+  ],
+  "unique": []
+ },
+ "playlist": {
+  "columns": [
+   "playlist_id",
+   "name"
+  ],
+  "fks": [],
+  "pk": [
+   "playlist_id"
+  ],
+  "unique": []
+ },
+ "playlist_track": {
+  "columns": [
+   "playlist_id",
+   "track_id"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "playlist_id"
+    ],
+    "ref_cols": [
+     "playlist_id"
+    ],
+    "ref_table": "playlist"
+   },
+   {
+    "cols": [
+     "track_id"
+    ],
+    "ref_cols": [
+     "track_id"
+    ],
+    "ref_table": "track"
+   }
+  ],
+  "pk": [
+   "playlist_id",
+   "track_id"
+  ],
+  "unique": []
+ },
+ "track": {
+  "columns": [
+   "track_id",
+   "name",
+   "album_id",
+   "media_type_id",
+   "genre_id",
+   "composer",
+   "milliseconds",
+   "bytes",
+   "unit_price"
+  ],
+  "fks": [
+   {
+    "cols": [
+     "album_id"
+    ],
+    "ref_cols": [
+     "album_id"
+    ],
+    "ref_table": "album"
+   },
+   {
+    "cols": [
+     "genre_id"
+    ],
+    "ref_cols": [
+     "genre_id"
+    ],
+    "ref_table": "genre"
+   },
+   {
+    "cols": [
+     "media_type_id"
+    ],
+    "ref_cols": [
+     "media_type_id"
+    ],
+    "ref_table": "media_type"
+   }
+  ],
+  "pk": [
+   "track_id"
+  ],
+  "unique": []
+ }
+}

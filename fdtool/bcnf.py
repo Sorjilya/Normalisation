@@ -47,18 +47,15 @@ def _choose(violations: list, strategy: str, rng: random.Random):
     raise ValueError(f"Неизвестная стратегия {strategy!r}; доступны {STRATEGIES}")
 
 
-def bcnf_decompose(schema: Schema, strategy: str = "min_lhs", seed: Optional[int] = None,
-                   limit_attrs: int = 18) -> DecompResult:
-    """Рекурсивное расщепление по нарушающей ФЗ X→Y: R → (X∪Y) и (R∖Y).
-    Всегда без потерь (критерий Хита), но зависимости могут теряться."""
+def _decompose(schema: Schema, find_violations, strategy: str, seed, name: str, limit_attrs: int) -> DecompResult:
+    """Общий цикл расщепления по нарушающей ФЗ X→Y: R → (X∪Y) и (R∖Y)."""
     rng = random.Random(seed)
-    fds = list(schema.fds)
     work = [schema.attributes]
     done: list = []
     steps = []
     while work:
         z = work.pop(0)
-        viol = bcnf_violations(z, fds, limit_attrs)
+        viol = find_violations(z)
         if not viol:
             done.append(z)
             continue
@@ -67,8 +64,38 @@ def bcnf_decompose(schema: Schema, strategy: str = "min_lhs", seed: Optional[int
         steps.append(f"({fmt_set(z)}) нарушает НФБК по {fmt_set(x)} → {fmt_set(gain)}; "
                      f"расщепление на ({fmt_set(r1)}) и ({fmt_set(r2)})")
         work.extend([r1, r2])
-    result = remove_contained(done)
-    return DecompResult(f"НФБК ({strategy})", result, steps)
+    return DecompResult(f"{name} ({strategy})", remove_contained(done), steps)
+
+
+def bcnf_decompose(schema: Schema, strategy: str = "min_lhs", seed: Optional[int] = None,
+                   limit_attrs: int = 18) -> DecompResult:
+    """Точная декомпозиция до НФБК (перебор всех X ⊆ Z). Всегда без потерь
+    (критерий Хита), но зависимости могут теряться."""
+    fds = list(schema.fds)
+    return _decompose(schema, lambda z: bcnf_violations(z, fds, limit_attrs),
+                      strategy, seed, "НФБК", limit_attrs)
+
+
+def bcnf_decompose_fast(schema: Schema, strategy: str = "min_lhs", seed: Optional[int] = None) -> DecompResult:
+    """Масштабируемый вариант для схем с десятками атрибутов: кандидатами в
+    детерминанты считаются только левые части минимального покрытия.
+
+    Для исходной схемы проверка полна. Для подсхем она может пропустить
+    нарушение, вызванное выведенной ФЗ, поэтому результат без потерь, но
+    НФБК подсхем нужно проверять отдельно (`is_bcnf_subschema`, точный перебор)."""
+    cover = minimal_cover(schema.fds)
+    lhs_list = sorted({fd.lhs for fd in cover}, key=lambda x: (len(x), sorted(x)))
+
+    def violations(z):
+        out = []
+        for x in lhs_list:
+            if x <= z:
+                reach = closure(x, cover) & z
+                if reach != z and reach != x:
+                    out.append((x, reach - x))
+        return out
+
+    return _decompose(schema, violations, strategy, seed, "НФБК-fast", 0)
 
 
 def bcnf_plus_preserve(schema: Schema, strategy: str = "min_lhs", seed: Optional[int] = None,
