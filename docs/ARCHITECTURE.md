@@ -30,11 +30,11 @@
 ## Сложность
 | Операция | Оценка |
 |---|---|
-| `closure` | O(F·U) |
+| `closure` | O(|F|·|U|) |
 | `minimal_cover` | полином |
 | `candidate_keys` | полином от входа и числа ключей (их может быть 2^(n/2)) |
 | `fd_preserved` (Бири–Хониман) | полином |
-| `project_fds`, `bcnf_violations` | O(2^Z) замыканий |
+| `project_fds`, `bcnf_violations` | O(2^|Z|) замыканий |
 | `chase_lossless` | полином от размера таблицы |
 
 ## Расширение на этапы 4–6

@@ -1,0 +1,10 @@
+# PostgreSQL для этапа 5: docker compose up -d
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: fdbench
+    ports: ["5432:5432"]
+    command: ["postgres", "-c", "shared_buffers=128MB"]

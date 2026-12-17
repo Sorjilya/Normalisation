@@ -11,12 +11,12 @@ Software part of the research project
 | 2 | Closure, minimal cover, candidate keys, 2NF/3NF/BCNF checks, FD projection | ✅ done |
 | 3 | Lossless-join and dependency-preservation tests, Bernstein 3NF, BCNF decomposition, CLI | ✅ done |
 | 4 | Experiments: losses on random schemas, exhaustive ground truth, complexity, real-world schemas | ✅ done |
-| 5 | PostgreSQL case study | ⏳ |
+| 5 | PostgreSQL case study (`pg_case/`, `docs/PG_CASE.md`) | ✅ done |
 | 6 | Interface and write-up | ⏳ |
 
 
-Реализованы этапы 1–3 плана: окружение и ТЗ, ядро теории ФЗ, алгоритмы декомпозиции.
-Эксперименты (этап 4), PostgreSQL (этап 5) и интерфейс (этап 6) — следующие.
+Реализованы этапы 1–5 плана: окружение и ТЗ, ядро теории ФЗ, алгоритмы декомпозиции, эксперименты,
+практический пример на PostgreSQL (`pg_case/`, отчёт — `docs/PG_CASE.md`). Интерфейс и пояснительная записка (этап 6) — следующие.
 
 ## Эксперименты (этап 4)
 
