@@ -49,3 +49,23 @@ def equivalent(f: Iterable[FD], g: Iterable[FD]) -> bool:
 
 def is_superkey(x: Iterable[str], universe: Iterable[str], fds: Iterable[FD]) -> bool:
     return frozenset(universe) <= closure(x, fds)
+
+
+def closure_steps(x: Iterable[str], fds: Iterable[FD]) -> list:
+    """Замыкание X⁺ по шагам для показа решения: список (ФЗ, добавленные атрибуты).
+
+    Каждый шаг — применение одной ФЗ, левая часть которой уже лежит в текущем
+    результате и которая добавляет новые атрибуты. Итог совпадает с closure()."""
+    result = set(x)
+    fds = list(fds)
+    steps: list = []
+    changed = True
+    while changed:
+        changed = False
+        for fd in fds:
+            new = fd.rhs - result
+            if fd.lhs <= result and new:
+                result |= new
+                steps.append((fd, frozenset(new)))
+                changed = True
+    return steps

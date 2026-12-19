@@ -22,6 +22,8 @@ class ChaseResult:
     lossless: bool
     rows: list
     trace: list = field(default_factory=list)
+    # снимки таблицы: [0] — начальная, [i] — после i-го шага trace (строки как списки символов)
+    snapshots: list = field(default_factory=list)
 
 
 def _sym(s) -> str:
@@ -42,6 +44,7 @@ def chase_lossless(universe: Iterable[str], fds: Iterable[FD], schemas: Iterable
 
     rows = [{a: ((0, 0) if a in s else (1, i)) for a in cols} for i, s in enumerate(schemas)]
     trace = []
+    snapshots = [[[_sym(r[a]) for a in cols] for r in rows]]
     changed = True
     while changed:
         changed = False
@@ -64,9 +67,10 @@ def chase_lossless(universe: Iterable[str], fds: Iterable[FD], schemas: Iterable
                         trace.append(
                             f"{fd}: строки {[i + 1 for i in members]} совпали на {fmt_set(fd.lhs)}, "
                             f"столбец {a} → символ {_sym(win)}")
+                        snapshots.append([[_sym(r[c]) for c in cols] for r in rows])
                         changed = True
     ok = any(all(v == (0, 0) for v in r.values()) for r in rows)
-    return ChaseResult(ok, rows, trace)
+    return ChaseResult(ok, rows, trace, snapshots)
 
 
 def is_lossless(universe, fds, schemas) -> bool:

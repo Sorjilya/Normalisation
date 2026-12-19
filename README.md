@@ -12,7 +12,7 @@ Software part of the research project
 | 3 | Lossless-join and dependency-preservation tests, Bernstein 3NF, BCNF decomposition, CLI | ✅ done |
 | 4 | Experiments: losses on random schemas, exhaustive ground truth, complexity, real-world schemas | ✅ done |
 | 5 | PostgreSQL case study (`pg_case/`, `docs/PG_CASE.md`) | ✅ done |
-| 6 | Interface and write-up | ⏳ |
+| 6 | Interface and write-up | 🔶 web interface done; chapters 3–5 of the write-up, slides and demo script — next |
 
 
 Реализованы этапы 1–5 плана: окружение и ТЗ, ядро теории ФЗ, алгоритмы декомпозиции, эксперименты,
@@ -45,6 +45,21 @@ python -m fdtool analyze examples/abc_classic.json -v
 python -m fdtool closure examples/abc_classic.json C
 python -m fdtool keys    examples/address.json
 ```
+
+## Веб-интерфейс (этап 6)
+
+```bash
+python -m fdtool serve            # http://127.0.0.1:8000, только стандартная библиотека
+python -m fdtool serve --port 9000
+```
+
+Вводятся атрибуты и зависимости (по одной в строке: `AB -> C`). Интерфейс показывает решение по шагам:
+минимальное покрытие по фазам, ключи и классификацию атрибутов, нарушения 2НФ/3НФ/НФБК,
+замыкание заданного множества, три декомпозиции (Бернштейн, НФБК, НФБК с восстановлением ФЗ) и
+**таблицу chase**, которую можно листать по шагам. Можно проверить и собственную декомпозицию
+(подсхемы через `;`). Списки шагов включаются в режим «Идти по шагам» для демонстрации.
+Ограничение: не более 12 атрибутов (точный перебор подмножеств); для больших схем — `python -m fdtool analyze`.
+Решение собирает `fdtool.web.solve()` — чистая функция «условие → словарь», на неё опираются тесты.
 
 ## Формат схемы (JSON)
 
@@ -109,4 +124,4 @@ lost_fds(s.fds, r.schemas)                    # [AB → C]
 * Lucchesi C. L., Osborn S. L. Candidate keys for relations. JCSS, 1978.
 * Aho A. V., Beeri C., Ullman J. D. The theory of joins in relational databases. ACM TODS, 1979.
 * Beeri C., Bernstein P. A. Computational problems related to the design of normal form relational schemas. ACM TODS, 1979.
-* Beeri C., Honeyman P. Preserving functional dependencies in a database. SIAM J. Comput., 1981.
+* Beeri C., Honeyman P. Preserving functional dependencies. SIAM J. Comput. 10(3), 1981, 647–656.

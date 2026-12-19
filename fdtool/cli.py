@@ -28,7 +28,15 @@ def main(argv=None) -> int:
     k = sub.add_parser("keys", help="ключи-кандидаты и минимальное покрытие")
     k.add_argument("file")
 
+    w = sub.add_parser("serve", help="веб-интерфейс с пошаговым решением")
+    w.add_argument("--host", default="127.0.0.1")
+    w.add_argument("--port", type=int, default=8000)
+
     args = p.parse_args(argv)
+    if args.cmd == "serve":
+        from .web import serve
+        serve(args.host, args.port)
+        return 0
     schema = Schema.load(args.file)
     if args.cmd == "analyze":
         print(format_report(schema, args.strategy, args.verbose))
